@@ -1,0 +1,30 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      # mount live code so edits show up without a rebuild
+      - ./api:/app
+      - ./nlp:/app/nlp
+    environment:
+      - AMHARIC_DICTIONARY_PATH=/app/nlp/dictionaries/amharic_words.txt
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Provisioned now for Phase 2 (similarity engine / storage/vector_db) via
+  # the pgvector extension - nothing in the API talks to this yet.
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: amharic
+      POSTGRES_PASSWORD: amharic
+      POSTGRES_DB: amharic_assistant
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

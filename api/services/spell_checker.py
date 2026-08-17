@@ -51,6 +51,9 @@ class AmharicSpellChecker:
         Normalize + tokenize free text, then check every word.
         Returns one result per word, in reading order.
         """
-        normalized = normalize(text)
-        words = extract_words(normalized)
-        return [self.check_word(w, max_suggestions=max_suggestions) for w in words]
+        results = []
+        for word in extract_words(text):
+            result = self.check_word(normalize(word), max_suggestions=max_suggestions)
+            result["word"] = word
+            results.append(result)
+        return results

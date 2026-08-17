@@ -33,14 +33,13 @@ Response is one entry per word, in reading order:
 
 ## Local dev without Docker
 
-    cd api
-    pip install -r requirements.txt
-    AMHARIC_DICTIONARY_PATH=../nlp/dictionaries/amharic_words.txt uvicorn main:app --reload
+    pip install -r api/requirements.txt
+    uvicorn api.main:app --reload
 
 ## Tests
 
     pip install pytest httpx
-    AMHARIC_DICTIONARY_PATH=nlp/dictionaries/amharic_words.txt pytest tests/ -v
+    pytest tests/ -v
 
 ## How the spell checker works
 

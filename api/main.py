@@ -3,8 +3,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from models.loaded_models import get_spell_checker
-from routers import spell
+from api.models.loaded_models import get_spell_checker
+from api.routers import spell
 
 
 @asynccontextmanager

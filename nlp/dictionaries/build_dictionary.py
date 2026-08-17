@@ -63,7 +63,7 @@ def build(raw_path: str, out_path: str, min_count: int, max_word_len: int) -> No
         counts[clean_word] += count
 
     kept = [(w, c) for w, c in counts.items() if c >= min_count]
-    kept.sort(key=lambda wc: wc[1], reverse=True)
+    kept.sort(key=lambda wc: (-wc[1], wc[0]))
 
     with open(out_path, "w", encoding="utf-8") as f:
         for word, count in kept:

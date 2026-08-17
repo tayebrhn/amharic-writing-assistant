@@ -1,13 +1,18 @@
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
-from models.loaded_models import get_spell_checker
+from api.models.loaded_models import get_spell_checker
 
 router = APIRouter()
 
 
 class SpellCheckRequest(BaseModel):
-    text: str = Field(..., description="Amharic text to check", min_length=1)
+    text: str = Field(
+        ...,
+        description="Amharic text to check",
+        min_length=1,
+        max_length=10_000,
+    )
     max_suggestions: int = Field(3, ge=1, le=10)
 
 

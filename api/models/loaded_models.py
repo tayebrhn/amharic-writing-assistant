@@ -7,12 +7,14 @@ don't accidentally reload a dictionary or model on every request.
 
 import os
 from functools import lru_cache
+from pathlib import Path
 
-from services.spell_checker import AmharicSpellChecker
+from api.services.spell_checker import AmharicSpellChecker
 
-DICTIONARY_PATH = os.environ.get(
-    "AMHARIC_DICTIONARY_PATH", "nlp/dictionaries/amharic_words.txt"
+DEFAULT_DICTIONARY_PATH = (
+    Path(__file__).resolve().parents[2] / "nlp" / "dictionaries" / "amharic_words.txt"
 )
+DICTIONARY_PATH = os.environ.get("AMHARIC_DICTIONARY_PATH", str(DEFAULT_DICTIONARY_PATH))
 
 
 @lru_cache(maxsize=1)
